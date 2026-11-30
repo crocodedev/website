@@ -36,15 +36,17 @@ module.exports = {
             resolve: "gatsby-plugin-sitemap",
             options: {
               output: "/",
+              entryLimit: 50000,
+              createLinkInHead: false,
               resolveSiteUrl: () => siteUrl,
             },
           },
           {
             resolve: "gatsby-plugin-robots-txt",
             options: {
-              host: "https://crocodelab.com",
-              sitemap: "https://crocodelab.com/sitemap-index.xml",
-              policy: [{ userAgent: "*", allow: "/" }],
+              host: siteUrl,
+              sitemap: `${siteUrl.replace(/\/$/, "")}/sitemap.xml`,
+              env: robots.env,
             },
           },
           {
