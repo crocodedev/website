@@ -63,6 +63,9 @@
     "tsparticles": "^3.8.1",
     "yup": "^0.32.11"
   },
+  "resolutions": {
+    "webpack": "5.111.1"
+  },
   "devDependencies": {
     "@babel/core": "^7.18.2",
     "@babel/eslint-parser": "^7.18.2",
