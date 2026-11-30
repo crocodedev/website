@@ -1,4 +1,5 @@
 const path = require("path");
+const fs = require("fs").promises;
 
 const {
   benefits
@@ -809,4 +810,32 @@ exports.createPages = async ({
   // redirects.forEach((redirect) => {
   //   createRedirect(redirect);
   // });
+};
+
+exports.onPostBuild = async ({ reporter }) => {
+  const publicDirectory = path.resolve("public");
+  const sitemapFiles = (await fs.readdir(publicDirectory)).filter((file) =>
+    /^sitemap-\d+\.xml$/.test(file),
+  );
+
+  if (sitemapFiles.length !== 1) {
+    throw new Error(
+      `Expected one sitemap file to create /sitemap.xml, found ${sitemapFiles.length}.`,
+    );
+  }
+
+  const sitemapPath = path.join(publicDirectory, sitemapFiles[0]);
+  const sitemapContent = await fs.readFile(sitemapPath, "utf8");
+
+  if (!/<urlset(?:\s|>)/.test(sitemapContent)) {
+    throw new Error(`${sitemapFiles[0]} is not a sitemap URL set.`);
+  }
+
+  await fs.writeFile(path.join(publicDirectory, "sitemap.xml"), sitemapContent);
+  await fs.unlink(path.join(publicDirectory, "sitemap-index.xml"));
+  await Promise.all(
+    sitemapFiles.map((file) => fs.unlink(path.join(publicDirectory, file))),
+  );
+
+  reporter.info("Created /sitemap.xml without a sitemap index.");
 };
