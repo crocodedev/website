@@ -85,7 +85,7 @@
     "prettier": "^2.6.2"
   },
   "engines": {
-    "node": ">=14.18"
+    "node": ">=20.18.1"
   },
   "browserslist": [
     ">0.2%",
