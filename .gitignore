@@ -59,6 +59,13 @@ public
 
 # Mac files
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*~
 
 # Yarn
 yarn-error.log
@@ -71,9 +78,10 @@ yarn-error.log
 # JetBrains
 .idea/
 
-# dotenv environment variables file
-.env.development
-.env.production
+# dotenv environment variables files
+.env*
+!.env.example
+!.env.*.example
 
 # Local Netlify folder
 .netlify
